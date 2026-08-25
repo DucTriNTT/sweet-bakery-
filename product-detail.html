@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm - Sweet Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Giỏ hàng (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="product-detail-container" class="detail-container"></div>
+
+    <!-- KHU VỰC ĐÁNH GIÁ & BÌNH LUẬN -->
+    <section class="reviews-section">
+      <h2>⭐ Đánh Giá & Nhận Xét Từ Khách Hàng</h2>
+      
+      <!-- Form gửi đánh giá -->
+      <form class="review-form" onsubmit="handleReviewSubmit(event)">
+        <h3>Gửi đánh giá của bạn</h3>
+        <div class="rating-stars">
+          <span>Chấm điểm: </span>
+          <select id="review-stars">
+            <option value="5">⭐⭐⭐⭐⭐ (5 sao - Tuyệt vời)</option>
+            <option value="4">⭐⭐⭐⭐ (4 sao - Rất ngon)</option>
+            <option value="3">⭐⭐⭐ (3 sao - Tạm ổn)</option>
+            <option value="2">⭐⭐ (2 sao - Cần cải thiện)</option>
+            <option value="1">⭐ (1 sao - Không hài lòng)</option>
+          </select>
+        </div>
+        <textarea id="review-comment" placeholder="Chia sẻ cảm nhận của bạn về độ ngọt, độ mềm xốp của bánh hoặc hương vị đồ uống..." required rows="3"></textarea>
+        <button type="submit" class="btn-primary" style="align-self:flex-start;">Gửi Nhận Xét</button>
+      </form>
+
+      <!-- Danh sách bình luận -->
+      <div id="reviews-list" class="reviews-list"></div>
+    </section>
+  </main>
+
+  <!-- Giỏ hàng trượt -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20, BANHMOI)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

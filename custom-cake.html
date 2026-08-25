@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Bánh Theo Yêu Cầu - Sweet Bakery & Café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html" style="color:var(--accent-color);font-weight:700;">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">🌙</button>
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="custom-cake-wrapper">
+      <div class="custom-cake-header">
+        <span class="badge">Cake Studio 🎨</span>
+        <h1>Thiết Kế Chiếc Bánh Sinh Nhật Của Riêng Bạn</h1>
+        <p>Tự do lựa chọn kích thước, hương vị cốt bánh, lớp kem phủ và thông điệp ý nghĩa gửi trao.</p>
+      </div>
+
+      <div class="custom-builder-grid">
+        <form id="custom-cake-form" onsubmit="handleCustomCakeSubmit(event)">
+          <div class="form-section">
+            <h3>1. Kích Thước Bánh</h3>
+            <div class="radio-options">
+              <label><input type="radio" name="cake-size" value="16cm (4-6 người)" data-price="250000" checked onchange="calcCustomPrice()"> 16cm (4-6 người) - 250.000đ</label>
+              <label><input type="radio" name="cake-size" value="20cm (8-10 người)" data-price="380000" onchange="calcCustomPrice()"> 20cm (8-10 người) - 380.000đ</label>
+              <label><input type="radio" name="cake-size" value="24cm (12-16 người)" data-price="520000" onchange="calcCustomPrice()"> 24cm (12-16 người) - 520.000đ</label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>2. Cốt Bánh (Sponge)</h3>
+            <select id="cake-sponge" class="select-full">
+              <option value="Vani Truyền Thống">Vani Bourbon Truyền Thống</option>
+              <option value="Cacao Chocolate Bỉ">Cacao Chocolate Bỉ (+20.000đ)</option>
+              <option value="Matcha Uji Nhật Bản">Matcha Uji Nhật Bản (+25.000đ)</option>
+              <option value="Red Velvet Nhung Đỏ">Red Velvet Nhung Đỏ (+30.000đ)</option>
+            </select>
+          </div>
+
+          <div class="form-section">
+            <h3>3. Vị Kem & Nhân Bánh (Filling)</h3>
+            <select id="cake-filling" class="select-full">
+              <option value="Kem Tươi Dâu Tây">Kem Tươi Vani & Dâu Tây Tươi</option>
+              <option value="Phô Mai Kem & Xoài">Phô Mai Kem (Cream Cheese) & Mứt Xoài</option>
+              <option value="Ganache Chocolate Đen">Ganache Chocolate 70% & Hạnh Nhân</option>
+              <option value="Sốt Bắp Phô Mai">Sốt Bắp Ngọt & Phô Mai Cheddar</option>
+            </select>
+          </div>
+
+          <div class="form-section">
+            <h3>4. Lời Chúc Viết Lên Bánh</h3>
+            <input type="text" id="cake-message" placeholder="VD: Chúc Mừng Sinh Nhật Lan Anh 🎂" required>
+          </div>
+
+          <div class="form-section">
+            <h3>5. Ngày & Giờ Nhận Bánh</h3>
+            <div style="display:flex;gap:12px;">
+              <input type="date" id="cake-date" required style="flex:1;">
+              <input type="time" id="cake-time" required style="flex:1;">
+            </div>
+          </div>
+
+          <div class="price-summary-box">
+            <span>Tổng Giá Dự Kiến:</span>
+            <strong id="custom-total-price">250.000đ</strong>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;padding:14px;font-size:1.05rem;">
+            🎂 Thêm Chiếc Bánh Này Vào Giỏ Hàng
+          </button>
+        </form>
+
+        <div class="custom-cake-preview">
+          <div class="preview-card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Bánh tùy biến">
+            <div class="preview-info">
+              <h3>Bánh Sinh Nhật Thiết Kế Riêng</h3>
+              <p><strong>Kích thước:</strong> <span id="prev-size">16cm (4-6 người)</span></p>
+              <p><strong>Cốt bánh:</strong> <span id="prev-sponge">Vani Bourbon Truyền Thống</span></p>
+              <p><strong>Nhân kem:</strong> <span id="prev-filling">Kem Tươi Vani & Dâu Tây</span></p>
+              <div class="preview-msg-box">
+                <span style="font-size:0.8rem;color:var(--text-sub);">Thông điệp viết lên bánh:</span>
+                <p id="prev-msg" style="font-style:italic;color:var(--accent-color);font-weight:600;">"Happy Birthday!"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible.</p>
+        </div>
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+        </div>
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="about.html">General Terms & Conditions</a></li>
+            <li><a href="delivery.html">Shipping Policy</a></li>
+            <li><a href="about.html">Data Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="auth.html">Nhận ngay <strong>Voucher SWEET20 →</strong></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById("cake-date");
+      if (dateInput) dateInput.value = tomorrow.toISOString().split('T')[0];
+      const timeInput = document.getElementById("cake-time");
+      if (timeInput) timeInput.value = "10:00";
+      document.getElementById("cake-message")?.addEventListener("input", (e) => {
+        document.getElementById("prev-msg").innerText = e.target.value ? `"${e.target.value}"` : '"Happy Birthday!"';
+      });
+      document.getElementById("cake-sponge")?.addEventListener("change", (e) => {
+        document.getElementById("prev-sponge").innerText = e.target.value;
+        calcCustomPrice();
+      });
+      document.getElementById("cake-filling")?.addEventListener("change", (e) => {
+        document.getElementById("prev-filling").innerText = e.target.value;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài Khoản & Thành Viên - Sweet Bakery & Café</title>
+  
+  <!-- Google Font hỗ trợ tiếng Việt hoàn chỉnh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+        🌙
+      </button>
+      <a href="index.html" class="nav-link">← Quay lại cửa hàng</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-wrapper">
+      
+      <!-- Khung giới thiệu quyền lợi thành viên (Bên trái) -->
+      <div class="auth-club-banner">
+        <span class="badge" style="background: rgba(255,255,255,0.25); color: #ffffff;">Sweet Bakery Club ✨</span>
+        <h2>Gia Nhập Thành Viên Nhận Ngay Ưu Đãi</h2>
+        <p class="auth-banner-desc">Tích điểm đổi bánh miễn phí mỗi tháng và nhận ngay mã giảm giá chào mừng đặc quyền.</p>
+        
+        <div class="club-perks-list">
+          <div class="club-perk-item">
+            <span class="perk-bullet">🎁</span>
+            <div>
+              <strong>Tặng Voucher SWEET20</strong>
+              <p>Giảm ngay 20% cho đơn hàng đầu tiên sau khi đăng ký tài khoản thành công.</p>
+            </div>
+          </div>
+
+          <div class="club-perk-item">
+            <span class="perk-bullet">🎂</span>
+            <div>
+              <strong>Quà Sinh Nhật Đặc Quyền</strong>
+              <p>Nhận ngay 1 phần bánh kem Mini Mousse cao cấp vào tháng sinh nhật của bạn.</p>
+            </div>
+          </div>
+
+          <div class="club-perk-item">
+            <span class="perk-bullet">🚀</span>
+            <div>
+              <strong>Freeship Nội Thành</strong>
+              <p>Miễn phí giao hàng cho tất cả các đơn đặt từ 200.000đ trở lên.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung Form Đăng nhập & Đăng ký (Bên phải) -->
+      <div class="auth-form-card">
+        
+        <div class="auth-tabs">
+          <button id="tab-btn-login" class="tab-btn active" onclick="switchAuthTab('login')">
+            Đăng Nhập
+          </button>
+          <button id="tab-btn-register" class="tab-btn" onclick="switchAuthTab('register')">
+            Đăng Ký Mới
+          </button>
+        </div>
+
+        <!-- FORM 1: ĐĂNG NHẬP -->
+        <form id="form-login" class="auth-form" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label for="login-email">Email hoặc Số điện thoại (*)</label>
+            <input type="text" id="login-email" placeholder="VD: customer@gmail.com hoặc 0901234567" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="login-pass">Mật khẩu (*)</label>
+            <input type="password" id="login-pass" placeholder="Nhập mật khẩu..." required autocomplete="current-password">
+          </div>
+
+          <div class="form-extras">
+            <label class="checkbox-remember">
+              <input type="checkbox" id="remember-me" checked>
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <a href="javascript:void(0)" class="forgot-link" onclick="showToast('Vui lòng liên hệ Hotline 0901 234 567 để đặt lại mật khẩu!', 'info')">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-primary btn-auth-submit">
+            Đăng Nhập Ngay
+          </button>
+        </form>
+
+        <!-- FORM 2: ĐĂNG KÝ -->
+        <form id="form-register" class="auth-form hidden" onsubmit="handleRegisterSubmit(event)">
+          <div class="form-group">
+            <label for="reg-name">Họ và tên của bạn (*)</label>
+            <input type="text" id="reg-name" placeholder="VD: Nguyễn Lan Anh" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Số điện thoại (*)</label>
+            <input type="tel" id="reg-phone" placeholder="VD: 0901234567" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Địa chỉ Email (*)</label>
+            <input type="email" id="reg-email" placeholder="VD: lananh@gmail.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-pass">Mật khẩu khởi tạo (*)</label>
+            <input type="password" id="reg-pass" placeholder="Tối thiểu 6 ký tự..." required autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn-primary btn-auth-submit">
+            Tạo Tài Khoản & Nhận Voucher 20%
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible.</p>
+        </div>
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+        </div>
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="about.html">General Terms & Conditions</a></li>
+            <li><a href="delivery.html">Shipping Policy</a></li>
+            <li><a href="about.html">Data Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="auth.html">Nhận ngay <strong>Voucher SWEET20 →</strong></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("form-login");
+      const regForm = document.getElementById("form-register");
+      const tabLogin = document.getElementById("tab-btn-login");
+      const tabReg = document.getElementById("tab-btn-register");
+
+      if (tab === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        tabLogin.classList.add("active");
+        tabReg.classList.remove("active");
+      } else {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        tabLogin.classList.remove("active");
+        tabReg.classList.add("active");
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const loginId = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-pass").value.trim();
+
+      const users = JSON.parse(localStorage.getItem("users_db")) || [];
+      const user = users.find(u => (u.email === loginId || u.phone === loginId) && u.password === password);
+
+      if (user) {
+        localStorage.setItem("current_user", JSON.stringify(user));
+        showToast(`Đăng nhập thành công! Chào mừng ${user.name} 🍰`, "success");
+        setTimeout(() => { window.location.href = "index.html"; }, 900);
+      } else {
+        showToast("Email/SĐT hoặc mật khẩu không chính xác!", "error");
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const password = document.getElementById("reg-pass").value.trim();
+
+      if (password.length < 6) {
+        return showToast("Mật khẩu phải có ít nhất 6 ký tự!", "error");
+      }
+
+      const users = JSON.parse(localStorage.getItem("users_db")) || [];
+      if (users.some(u => u.email === email)) {
+        return showToast("Email này đã được sử dụng! Vui lòng đăng nhập.", "error");
+      }
+      if (users.some(u => u.phone === phone)) {
+        return showToast("Số điện thoại này đã được đăng ký!", "error");
+      }
+
+      const newUser = { name, phone, email, password };
+      users.push(newUser);
+      localStorage.setItem("users_db", JSON.stringify(users));
+      localStorage.setItem("current_user", JSON.stringify(newUser));
+
+      showToast("🎉 Đăng ký thành công! Bạn nhận được Voucher SWEET20 (-20%)!", "success");
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+    }
+  </script>
+</body>
+</html>

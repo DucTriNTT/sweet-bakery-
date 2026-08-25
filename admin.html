@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Sweet Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="navbar">
+    <div class="logo">📋 Hệ Thống Quản Trị Đơn Hàng</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" style="color:var(--accent-color);font-weight:700;">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">🌙</button>
+      <a href="index.html" class="nav-link">← Quay lại cửa hàng</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="admin-stats-grid">
+      <div class="stat-card">
+        <h4>Tổng Số Đơn Hàng</h4>
+        <p id="stat-total-orders">0</p>
+      </div>
+      <div class="stat-card">
+        <h4>Doanh Thu Dự Kiến</h4>
+        <p id="stat-total-revenue" style="color: var(--accent-color);">0đ</p>
+      </div>
+      <div class="stat-card">
+        <h4>Đơn Chờ Xử Lý</h4>
+        <p id="stat-pending-orders" style="color: #e67e22;">0</p>
+      </div>
+    </div>
+
+    <div class="admin-controls">
+      <h2>Danh Sách Đơn Đặt Hàng</h2>
+      <button class="btn-clear-db" onclick="clearOrders()">Xóa toàn bộ dữ liệu</button>
+    </div>
+
+    <div class="order-table-container">
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng & SĐT</th>
+            <th>Địa chỉ giao</th>
+            <th>Chi tiết món & Tùy chọn</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái đơn</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="orders-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

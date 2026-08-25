@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Bánh Giao Tận Nơi - Sweet Bakery & Café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html" style="color:var(--accent-color);font-weight:700;">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">🌙</button>
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="delivery-hero">
+      <span class="badge">Express Delivery 🚀</span>
+      <h1>Dịch Vụ Giao Bánh & Nước Tận Nơi</h1>
+      <p>Không có thời gian ghé tiệm? Chúng tôi giao bánh tươi mới ra lò kèm nước uống ướp lạnh tới tận cửa nhà bạn chỉ trong 30 - 45 phút!</p>
+    </div>
+
+    <div class="delivery-perks-grid">
+      <div class="perk-card">
+        <span class="perk-icon">⚡</span>
+        <div><h4>Giao Nhanh 30 - 45 Phút</h4><p>Điều phối từ chi nhánh gần nhất để giữ trọn độ giòn nóng và độ lạnh tươi ngon.</p></div>
+      </div>
+      <div class="perk-card">
+        <span class="perk-icon">📦</span>
+        <div><h4>Thùng Giữ Nhiệt Chuyên Dụng</h4><p>Bánh kem và bánh mì được cố định chắc chắn, đảm bảo nguyên vẹn hình dáng 100%.</p></div>
+      </div>
+      <div class="perk-card">
+        <span class="perk-icon">🛵</span>
+        <div><h4>Freeship Đơn Từ 200k</h4><p>Miễn phí vận chuyển nội thành cho tất cả các đơn hàng từ 200.000đ trở lên.</p></div>
+      </div>
+    </div>
+
+    <div class="delivery-main-grid">
+      <div class="delivery-form-card">
+        <h2>Thông Tin Người Nhận & Thời Gian Giao</h2>
+        <form id="express-delivery-form" onsubmit="handleExpressCheckout(event)">
+          <div class="form-group">
+            <label for="del-name">Họ và tên người nhận (*)</label>
+            <input type="text" id="del-name" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="del-phone">Số điện thoại (*)</label>
+              <input type="tel" id="del-phone" placeholder="0901234567" required>
+            </div>
+            <div class="form-group">
+              <label for="del-branch">Chọn chi nhánh gửi hàng gần bạn</label>
+              <select id="del-branch">
+                <option value="Chi nhánh Quận 1 (123 Bánh Ngọt)">Chi nhánh Quận 1 (123 Bánh Ngọt)</option>
+                <option value="Chi nhánh Thảo Điền (16 Thảo Điền, Q.2)">Chi nhánh Thảo Điền (16 Thảo Điền, Q.2)</option>
+                <option value="Chi nhánh Phú Mỹ Hưng (169 Nguyễn Đức Cảnh, Q.7)">Chi nhánh Phú Mỹ Hưng (Q.7)</option>
+                <option value="Chi nhánh Hồ Con Rùa (47B Trần Cao Vân, Q.3)">Chi nhánh Hồ Con Rùa (Q.3)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="del-address">Địa chỉ giao hàng chi tiết (*)</label>
+            <input type="text" id="del-address" placeholder="Số nhà, tên đường, toà nhà/phòng, phường, quận..." required>
+          </div>
+          <div class="form-group">
+            <label>Thời gian nhận hàng:</label>
+            <div class="time-radio-group">
+              <label><input type="radio" name="del-timing" value="Giao ngay (30 - 45 phút)" checked onclick="toggleTimingInputs(false)"> Giao ngay lập tức (30 - 45 phút)</label>
+              <label><input type="radio" name="del-timing" value="Hẹn giờ giao" onclick="toggleTimingInputs(true)"> Đặt lịch hẹn giờ cụ thể</label>
+            </div>
+            <div id="schedule-inputs" class="schedule-inputs hidden">
+              <input type="date" id="del-date">
+              <input type="time" id="del-time">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="del-note">Ghi chú cho Shipper & Bếp</label>
+            <input type="text" id="del-note" placeholder="VD: Giao lên tầng 3, gọi trước khi đến 5 phút, xin thêm dao nĩa...">
+          </div>
+          <div class="form-group">
+            <label>Phương thức thanh toán:</label>
+            <div class="payment-methods">
+              <label class="payment-option">
+                <input type="radio" name="del-payment" value="Tiền mặt (COD)" checked>
+                <span>💵 Thanh toán tiền mặt khi nhận hàng (COD)</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="del-payment" value="Chuyển khoản VietQR">
+                <span>🏦 Chuyển khoản nhanh qua mã VietQR Ngân hàng</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="del-payment" value="Ví điện tử MoMo">
+                <span>📱 Ví điện tử MoMo / ZaloPay</span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-submit-delivery">
+            🚀 Xác Nhận Đặt Giao Bánh Ngay
+          </button>
+        </form>
+      </div>
+
+      <div class="delivery-summary-card">
+        <h3>Món Bánh & Nước Cần Giao</h3>
+        <div id="delivery-items-list" class="delivery-items-list"></div>
+        <div class="delivery-price-calc">
+          <div class="calc-row"><span>Tiền món:</span><span id="del-subtotal">0đ</span></div>
+          <div class="calc-row"><span>Phí vận chuyển:</span><span id="del-ship-fee" style="color:#28a745;">0đ (Freeship)</span></div>
+          <div class="calc-row" id="del-discount-row"><span>Giảm giá voucher:</span><span id="del-discount">-0đ</span></div>
+          <div class="calc-row calc-total"><span>Tổng thanh toán:</span><strong id="del-final-total">0đ</strong></div>
+        </div>
+        <div class="delivery-quick-add">
+          <p>Chưa chọn đủ món yêu thích?</p>
+          <a href="index.html#bakery-section" class="btn-outline">← Xem Thêm Thực Đơn Bánh & Thức Uống</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible.</p>
+        </div>
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+        </div>
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="about.html">General Terms & Conditions</a></li>
+            <li><a href="delivery.html">Shipping Policy</a></li>
+            <li><a href="about.html">Data Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="auth.html">Nhận ngay <strong>Voucher SWEET20 →</strong></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function renderDeliverySummary() {
+      const list = document.getElementById("delivery-items-list");
+      if (!list) return;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div style="text-align:center; padding: 30px 10px; color: var(--text-sub);">
+            <p style="font-size:2rem; margin-bottom:8px;">🛒</p>
+            <p>Bạn chưa có món nào trong giỏ để giao hàng.</p>
+            <a href="index.html" class="btn-primary" style="margin-top:12px; display:inline-block;">Chọn Bánh & Nước Ngay</a>
+          </div>
+        `;
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div class="del-summary-item">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="del-summary-info">
+              <strong>${item.name}</strong>
+              <small>${item.optionText || 'Mặc định'}</small>
+              <span>${item.price.toLocaleString('vi-VN')}đ x ${item.qty}</span>
+            </div>
+            <strong>${(item.price * item.qty).toLocaleString('vi-VN')}đ</strong>
+          </div>
+        `).join("");
+      }
+
+      const { subtotal, discount, finalTotal } = calculateBill();
+      const shipFee = (subtotal >= 200000 || subtotal === 0) ? 0 : 25000;
+      const actualTotal = finalTotal > 0 ? (finalTotal + shipFee) : 0;
+
+      const delSub = document.getElementById("del-subtotal");
+      const delShip = document.getElementById("del-ship-fee");
+      const delDisc = document.getElementById("del-discount");
+      const delTot = document.getElementById("del-final-total");
+
+      if (delSub) delSub.innerText = subtotal.toLocaleString('vi-VN') + "đ";
+      if (delShip) delShip.innerText = shipFee === 0 ? "0đ (Freeship)" : shipFee.toLocaleString('vi-VN') + "đ";
+      if (delDisc) delDisc.innerText = "-" + discount.toLocaleString('vi-VN') + "đ";
+      if (delTot) delTot.innerText = actualTotal.toLocaleString('vi-VN') + "đ";
+    }
+
+    function toggleTimingInputs(isSchedule) {
+      const box = document.getElementById("schedule-inputs");
+      if (!box) return;
+      if (isSchedule) {
+        box.classList.remove("hidden");
+        const tomorrow = new Date();
+        document.getElementById("del-date").value = tomorrow.toISOString().split('T')[0];
+        document.getElementById("del-time").value = "10:00";
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function handleExpressCheckout(e) {
+      e.preventDefault();
+      if (cart.length === 0) return showToast("Vui lòng chọn ít nhất 1 món bánh hoặc thức uống vào giỏ!", "error");
+
+      const { subtotal, discount, finalTotal } = calculateBill();
+      const shipFee = subtotal >= 200000 ? 0 : 25000;
+      const totalPayment = finalTotal + shipFee;
+
+      const timingType = document.querySelector('input[name="del-timing"]:checked').value;
+      let timingDetail = timingType;
+      if (timingType === "Hẹn giờ giao") {
+        const d = document.getElementById("del-date").value;
+        const t = document.getElementById("del-time").value;
+        timingDetail = `Hẹn giờ: ${d} lúc ${t}`;
+      }
+
+      const paymentMethod = document.querySelector('input[name="del-payment"]:checked').value;
+      const branch = document.getElementById("del-branch").value;
+      const note = document.getElementById("del-note").value.trim();
+
+      const orders = JSON.parse(localStorage.getItem("orders_db")) || [];
+      const newOrder = {
+        id: "SHIP" + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById("del-name").value,
+        phone: document.getElementById("del-phone").value,
+        address: document.getElementById("del-address").value,
+        items: cart.map(i => `${i.name} [${i.optionText}] (x${i.qty})`).join("<br>"),
+        subtotal: subtotal,
+        discount: discount,
+        voucherCode: appliedCoupon ? appliedCoupon.code : "Không có",
+        total: totalPayment,
+        status: "Đang giao hàng",
+        note: `Chi nhánh: ${branch} | Lịch giao: ${timingDetail} | TT: ${paymentMethod} ${note ? '| Ghi chú: ' + note : ''}`,
+        date: new Date().toLocaleString('vi-VN')
+      };
+
+      orders.push(newOrder);
+      localStorage.setItem("orders_db", JSON.stringify(orders));
+
+      cart = [];
+      appliedCoupon = null;
+      updateCart();
+      renderDeliverySummary();
+      showToast(`🎉 Đặt đơn giao thành công! Mã đơn: ${newOrder.id}`, "success");
+
+      setTimeout(() => {
+        alert(`Cảm ơn bạn! Đơn hàng #${newOrder.id} đã được gửi tới ${branch}. Shipper sẽ giao tới trong ${timingDetail}!`);
+        window.location.href = "index.html";
+      }, 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDeliverySummary();
+      const user = JSON.parse(localStorage.getItem("current_user"));
+      if (user) {
+        const n = document.getElementById("del-name");
+        const p = document.getElementById("del-phone");
+        if (n) n.value = user.name;
+        if (p) p.value = user.phone;
+      }
+    });
+  </script>
+</body>
+</html>

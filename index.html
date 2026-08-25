@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Bakery & Café - Bánh Tươi & Thức Uống</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Khung chứa thông báo Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="#bakery-section">Mục Bánh</a>
+      <a href="#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Nút chuyển đổi Dark Mode -->
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+        🌙
+      </button>
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Giỏ hàng (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner chính -->
+  <section class="hero-banner">
+    <div class="hero-text">
+      <h1>Hương Vị Ngọt Ngào & Đậm Đà</h1>
+      <p>Thưởng thức bánh thủ công làm mới mỗi ngày kết hợp cùng những tách cà phê thượng hạng và nước ép tươi mát.</p>
+      <div class="hero-btns">
+        <a href="#bakery-section" class="btn-hero-primary">Xem Menu Bánh</a>
+        <a href="#drinks-section" class="btn-hero-secondary">Xem Thức Uống</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="filter-bar">
+      <input type="text" id="search-box" placeholder="Tìm kiếm bánh hoặc đồ uống..." oninput="filterProducts()">
+    </section>
+
+    <!-- MỤC 1: BÁNH NGỌT -->
+    <section id="bakery-section" class="menu-group">
+      <div class="section-header">
+        <span class="badge">Freshly Baked</span>
+        <h2>🥐 Thực Đơn Bánh Tươi</h2>
+        <p>Bánh kem sinh nhật, bánh mì phong cách Pháp và tráng miệng hảo hạng</p>
+      </div>
+      <div id="bakery-list" class="grid-products"></div>
+    </section>
+
+    <!-- MỤC 2: THỨC UỐNG -->
+    <section id="drinks-section" class="menu-group">
+      <div class="section-header">
+        <span class="badge">Drinks & Refreshment</span>
+        <h2>☕ Cà Phê & Nước Giải Khát</h2>
+        <p>Cà phê pha máy Ý, cà phê truyền thống và các dòng nước khoáng cao cấp</p>
+      </div>
+      <div id="drinks-list" class="grid-products"></div>
+    </section>
+  </main>
+
+  <!-- POPUP TÙY CHỌN SIZE & TOPPING (MODAL) -->
+  <div id="option-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeOptionModal()">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- GIỎ HÀNG TRƯỢT -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20, BANHMOI)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- CHATBOX HỖ TRỢ -->
+  <div class="chat-widget">
+    <button id="chat-toggle-btn" class="chat-toggle-btn" onclick="toggleChatBox()">
+      💬 <span class="chat-badge-dot"></span>
+    </button>
+    <div id="chat-box" class="chat-box">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar">🍰</div>
+          <div>
+            <strong>Trợ Lý Sweet Bakery</strong>
+            <span class="chat-status">● Đang trực tuyến</span>
+          </div>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChatBox()">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg bot">
+          <p>Xin chào! Mình là trợ lý ảo của Sweet Bakery 🍰. Bạn cần tư vấn món bánh, thức uống hay hỗ trợ đặt hàng gì không ạ?</p>
+        </div>
+      </div>
+      <div class="chat-quick-replies">
+        <button type="button" onclick="sendQuickMessage('Gợi ý bánh bán chạy')">🔥 Bánh bán chạy</button>
+        <button type="button" onclick="sendQuickMessage('Mã giảm giá hôm nay')">🎁 Mã giảm giá</button>
+        <button type="button" onclick="sendQuickMessage('Phí giao hàng thế nào?')">🚚 Phí ship</button>
+        <button type="button" onclick="sendQuickMessage('Giờ mở cửa của tiệm?')">⏰ Giờ mở cửa</button>
+      </div>
+      <form class="chat-input-area" onsubmit="handleUserChat(event)">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn..." autocomplete="off">
+        <button type="submit" class="chat-send-btn">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer chi tiết chuẩn mẫu Bakes -->
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible. No artificial flavors, no preservatives.</p>
+          <div class="f-corp-info">
+            <strong>SWEET BAKERY JOINT STOCK COMPANY</strong>
+            <p><strong>Address:</strong> 3rd Floor, No. 123 Banh Ngot Street, District 1, Ho Chi Minh City, Vietnam</p>
+            <p><strong>Phone:</strong> 0901 234 567</p>
+            <p><strong>Business code:</strong> 0317551768</p>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Brand Collaboration:</strong> +84909558849<br><small>(Monday – Friday, 09:00 – 18:00)</small></p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+          <div class="f-branches">
+            <p><strong>Sweet Bakery Thao Dien</strong><br>16 Thao Dien, District 2, HCMC</p>
+            <p><strong>Sweet Bakery Turtle Lake</strong><br>47B Tran Cao Van, District 3, HCMC</p>
+            <p><strong>Sweet Bakery Phu My Hung</strong><br>169 Nguyen Duc Canh, District 7, HCMC</p>
+            <p><strong>Sweet Bakery Ham Nghi</strong><br>92 Ham Nghi, Ben Nghe, District 1</p>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="about.html">General Terms & Conditions</a></li>
+            <li><a href="delivery.html">Shipping Policy</a></li>
+            <li><a href="about.html">Return, Cancel & Refund Policy</a></li>
+            <li><a href="about.html">Data Privacy</a></li>
+            <li><a href="about.html">Chăm Sóc Khách Hàng</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="javascript:void(0)" onclick="showToast('Liên kết Zalo Official: @sweetbakeryvn', 'info')">Sweet Bakery <strong>Zalo Official Account →</strong></a></p>
+          <p><a href="auth.html">Learn about <strong>Sweet Bakery Club benefits →</strong></a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

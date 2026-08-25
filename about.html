@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về Chúng Tôi - Sweet Bakery & Café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html">Blog & Mẹo Bánh</a>
+      <a href="about.html" style="color:var(--accent-color);font-weight:700;">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">🌙</button>
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="about-page-container">
+    <section class="about-hero">
+      <span class="badge">Our Philosophy</span>
+      <h1>Nướng Tình Yêu & Kỷ Niệm Từ 2020</h1>
+      <p class="about-tagline">
+        Tại Sweet Bakery & Café, chúng tôi tin rằng chiếc bánh hoàn hảo nhất là chiếc bánh giữ trọn hương vị tự nhiên: 
+        <strong>Ít ngọt nhất có thể, nguyên liệu hữu cơ tươi ngon nhất, và tạo hình tinh tế từ đôi bàn tay thủ công.</strong>
+      </p>
+    </section>
+
+    <section class="about-story-grid">
+      <div class="story-card">
+        <h3>🌱 100% Nguyên Liệu Tươi Chuẩn Pháp</h3>
+        <p>Bột mì T55 không tẩy trắng, bơ lạt Elle & Vire hảo hạng, bột cacao Bỉ nguyên chất và dâu tây hữu cơ Đà Lạt được nhập mới mỗi sớm mai để đảm bảo từng mẻ bánh đều đạt chuẩn hương vị cao nhất.</p>
+      </div>
+      <div class="story-card">
+        <h3>☕ Cà Phê Mộc & Pha Chế Nghệ Thuật</h3>
+        <p>Không chỉ dừng lại ở bánh ngọt, chúng tôi tuyển chọn kỹ lưỡng những hạt cà phê Robusta và Arabica Cầu Đất phối trộn độc quyền, mang lại hương vị cà phê mộc đậm đà bổ trợ hoàn hảo cho từng miếng bánh.</p>
+      </div>
+      <div class="story-card">
+        <h3>♻️ Tiêu Chuẩn Giảm Thiểu Rác Thải</h3>
+        <p>Hộp giấy Kraft tái sinh, muỗng dao từ bã mía thân thiện với môi trường cùng quy trình nướng theo từng mẻ nhỏ trong ngày để hạn chế tối đa lượng thức ăn dư thừa.</p>
+      </div>
+    </section>
+
+    <section class="about-gallery-section">
+      <div class="section-header">
+        <span class="badge">A Peek Inside Our Kitchen</span>
+        <h2>Bên Trong Xưởng Bánh Thơm Lừng</h2>
+        <p>Nơi những chiếc bánh croissant ngàn lớp giòn rụm và bánh kem tươi ra lò mỗi ngày</p>
+      </div>
+      <div class="about-gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Quy trình cán bột bánh mì">
+          <div class="gallery-caption">
+            <strong>Kỹ thuật nhào bột thủ công</strong>
+            <span>Ủ men tự nhiên 24 tiếng</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Bánh nướng nóng hổi">
+          <div class="gallery-caption">
+            <strong>Mẻ bánh Croissant mới ra lò</strong>
+            <span>Giòn rụm nướng ở 200°C</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Trang trí bánh kem">
+          <div class="gallery-caption">
+            <strong>Trang trí hoa quả tươi</strong>
+            <span>Sốt ganache chocolate Bỉ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-gallery-section">
+      <div class="section-header">
+        <span class="badge">Our Passionate Team</span>
+        <h2>Những Người Thổi Hồn Vào Từng Món Bánh</h2>
+        <p>Đội ngũ thợ bánh trẻ tuổi, đam mê và tận tâm với từng chi tiết nhỏ nhất</p>
+      </div>
+      <div class="about-gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Thợ làm bánh chuyên nghiệp">
+          <div class="gallery-caption">
+            <strong>Bếp Trưởng Khang Nguyễn</strong>
+            <span>10 năm kinh nghiệm làm bánh Âu</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80" alt="Pha chế đồ uống Barista">
+          <div class="gallery-caption">
+            <strong>Barista Thu Uyên</strong>
+            <span>Chuyên gia pha chế cà phê Ý & Trà</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80" alt="Đội ngũ nhân viên thân thiện">
+          <div class="gallery-caption">
+            <strong>Đại Gia Đình Sweet Bakery</strong>
+            <span>Luôn sẵn sàng đón tiếp & phục vụ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">
+            Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible. No artificial flavors, no preservatives.
+          </p>
+          <div class="f-corp-info">
+            <strong>SWEET BAKERY JOINT STOCK COMPANY</strong>
+            <p><strong>Address:</strong> 3rd Floor, No. 123 Banh Ngot Street, District 1, Ho Chi Minh City, Vietnam</p>
+            <p><strong>Phone:</strong> 0901 234 567</p>
+            <p><strong>Business code:</strong> 0317551768</p>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Brand Collaboration:</strong> +84909558849<br><small>(Monday – Friday, 09:00 – 18:00)</small></p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+          <div class="f-branches">
+            <p><strong>Sweet Bakery Thao Dien</strong><br>16 Thao Dien, District 2, HCMC</p>
+            <p><strong>Sweet Bakery Turtle Lake</strong><br>47B Tran Cao Van, District 3, HCMC</p>
+            <p><strong>Sweet Bakery Phu My Hung</strong><br>169 Nguyen Duc Canh, District 7, HCMC</p>
+            <p><strong>Sweet Bakery Ham Nghi</strong><br>92 Ham Nghi, Ben Nghe, District 1</p>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">General Terms & Conditions</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">Return, Cancel & Refund Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Data Privacy</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('support')">Chăm Sóc Khách Hàng</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="javascript:void(0)" onclick="showToast('Liên kết Zalo Official: @sweetbakeryvn', 'info')">Sweet Bakery <strong>Zalo Official Account →</strong></a></p>
+          <p><a href="auth.html">Learn about <strong>Sweet Bakery Club benefits →</strong></a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <div id="policy-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 600px;">
+      <button class="modal-close" onclick="closePolicyModal()">&times;</button>
+      <div id="policy-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function openPolicyModal(type) {
+      const modal = document.getElementById("policy-modal");
+      const body = document.getElementById("policy-modal-body");
+      if (!modal || !body) return;
+
+      const policies = {
+        terms: {
+          title: "General Terms & Conditions (Điều Khoản Chung)",
+          content: "Khách hàng khi đặt bánh và đồ uống tại hệ thống Sweet Bakery & Café cam kết cung cấp thông tin liên hệ và địa chỉ chính xác. Chúng tôi bảo lưu quyền từ chối các đơn hàng không thể liên lạc xác nhận hoặc có dấu hiệu giả mạo."
+        },
+        shipping: {
+          title: "Shipping Policy (Chính Sách Vận Chuyển)",
+          content: "Bánh tươi và đồ uống được giao trực tiếp từ chi nhánh gần nhất bằng thùng giữ nhiệt chuyên dụng trong vòng 30 - 45 phút. Miễn phí vận chuyển cho đơn hàng từ 200.000đ trong bán kính 5km."
+        },
+        refund: {
+          title: "Return, Cancel & Refund (Đổi Trả & Hoàn Tiền)",
+          content: "Khách hàng có quyền kiểm tra bánh ngay khi nhận. Trường hợp bánh bị xô lệch, móp méo do vận chuyển hoặc không đúng mẫu mã đã đặt, chúng tôi sẽ đổi mới 100% hoặc hoàn tiền trong vòng 2 giờ làm việc."
+        },
+        privacy: {
+          title: "Data Privacy (Bảo Mật Thông Tin)",
+          content: "Thông tin họ tên, số điện thoại và địa chỉ nhận hàng của quý khách chỉ được sử dụng cho mục đích giao hàng, tích điểm thành viên và gửi ưu đãi đặc quyền. Sweet Bakery cam kết không chia sẻ dữ liệu cho bên thứ ba."
+        },
+        support: {
+          title: "Chăm Sóc Khách Hàng",
+          content: "Đội ngũ CSKH hỗ trợ từ 07:00 - 22:00 hằng ngày qua Hotline 0901 234 567 hoặc khung Chat Box trực tuyến ở góc phải màn hình."
+        }
+      };
+
+      const p = policies[type] || policies.terms;
+      body.innerHTML = `
+        <h3 style="color:var(--accent-color); margin-bottom: 12px; font-size:1.3rem;">${p.title}</h3>
+        <p style="color:var(--text-main); font-size:0.95rem; line-height:1.6;">${p.content}</p>
+        <button class="btn-primary" style="margin-top:20px; width:100%;" onclick="closePolicyModal()">Đã Hiểu & Đóng</button>
+      `;
+      modal.classList.add("active");
+    }
+
+    function closePolicyModal() {
+      document.getElementById("policy-modal")?.classList.remove("active");
+    }
+  </script>
+</body>
+</html>

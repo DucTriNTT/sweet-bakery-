@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Baking Tips - Sweet Bakery & Café</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Bakery & Café</div>
+    <nav class="nav-menu">
+      <a href="index.html#bakery-section">Mục Bánh</a>
+      <a href="index.html#drinks-section">Mục Thức Uống</a>
+      <a href="custom-cake.html">🎂 Tự Phối Bánh</a>
+      <a href="delivery.html">🚚 Giao Bánh Online</a>
+      <a href="blog.html" style="color:var(--accent-color);font-weight:700;">Blog & Mẹo Bánh</a>
+      <a href="about.html">Về Chúng Tôi</a>
+      <a href="admin.html" class="admin-link">Trang Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối">
+        🌙
+      </button>
+      <div id="user-info-box"></div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Giỏ hàng (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner đầu trang Blog -->
+  <section class="blog-hero-banner">
+    <div class="blog-hero-overlay">
+      <span class="badge">Sweet Stories & Journal</span>
+      <h1>Góc Bếp & Chuyện Nghề Làm Bánh</h1>
+      <p>Nơi chia sẻ những công thức bí truyền, mẹo nướng bánh chuẩn Pháp và các bộ sưu tập hương vị theo mùa.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- KHU VỰC 1: BAKING TIPS 101 (MẸO BẾP BÁNH CHUYÊN NGHIỆP) -->
+    <section class="blog-section">
+      <div class="section-header">
+        <span class="badge">Baking Tips 101</span>
+        <h2>Bí Quyết Tạo Nên Mẻ Bánh Hoàn Hảo</h2>
+        <p>Những lưu ý cốt lõi từ các đầu bếp làm bánh tại Sweet Bakery</p>
+      </div>
+
+      <div class="baking-tips-grid">
+        <div class="tip-card">
+          <div class="tip-img-box">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Nhiệt độ nướng bánh">
+          </div>
+          <div class="tip-content">
+            <span class="tip-category">01. BAKING</span>
+            <h3>Không Mở Lò Trong 30 Phút Đầu</h3>
+            <p>Việc mở cửa lò sớm làm sụt giảm nhiệt độ đột ngột, khiến cốt bánh bông lan dễ bị xẹp lõm ở giữa. Hãy kiên nhẫn quan sát qua cửa kính lò.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-img-box">
+            <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80" alt="Chọn bơ làm bánh">
+          </div>
+          <div class="tip-content">
+            <span class="tip-category">02. BUTTER</span>
+            <h3>Nói Không Với Bơ Thực Vật</h3>
+            <p>Bơ lạt từ sữa bò tươi tự nhiên (Elle & Vire, Anchor) chứa trên 82% hàm lượng béo giúp bánh sừng bò ngàn lớp xốp mềm và dậy mùi béo thanh dịu.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-img-box">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Chọn bột mì làm bánh">
+          </div>
+          <div class="tip-content">
+            <span class="tip-category">03. FLOUR</span>
+            <h3>Chọn Đúng Loại Bột Mì</h3>
+            <p>Bột mì T55 của Pháp chuyên dụng cho bánh ngọt xốp mềm, trong khi bột mì nguyên cám giàu chất xơ phù hợp cho các ổ bánh mì gối dinh dưỡng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: NEWS & BỘ SƯU TẬP (BLOG ARTICLES) -->
+    <section class="blog-section">
+      <div class="section-header">
+        <span class="badge">Latest Articles</span>
+        <h2>Bộ Sưu Tập & Tin Tức Mới Nhất</h2>
+        <p>Khám phá các ý tưởng tặng quà, câu chuyện văn hóa ẩm thực và xu hướng đồ ngọt</p>
+      </div>
+
+      <div class="articles-grid">
+        <!-- Bài 1 -->
+        <article class="article-card">
+          <div class="article-img">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Bánh sinh nhật sang trọng">
+          </div>
+          <div class="article-body">
+            <span class="article-tag">BỘ SƯU TẬP BÁNH 2026</span>
+            <h3>Nghệ Thuật Chọn Bánh Sinh Nhật Tinh Tế Theo Từng Độ Tuổi</h3>
+            <p class="article-meta">Viết bởi Chef Khang Nguyễn • 20/08/2026</p>
+            <p class="article-excerpt">Gợi ý cách phối vị bánh kem ít ngọt cho người lớn tuổi và dòng bánh socola dâu tây rực rỡ dành riêng cho tiệc sinh nhật bạn bè...</p>
+            <a href="javascript:void(0)" class="btn-readmore" onclick="openBlogModal(1)">Đọc thêm →</a>
+          </div>
+        </article>
+
+        <!-- Bài 2 -->
+        <article class="article-card">
+          <div class="article-img">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" alt="Cà phê và bánh ngọt">
+          </div>
+          <div class="article-body">
+            <span class="article-tag">PAIRING GUIDE</span>
+            <h3>Phối Cà Phê Cùng Bánh Ngọt: Trải Nghiệm Chuẩn Vị Buổi Sáng</h3>
+            <p class="article-meta">Viết bởi Barista Thu Uyên • 18/08/2026</p>
+            <p class="article-excerpt">Khám phá lý do vì sao một ly Espresso đậm đà lại là người bạn đồng hành hoàn hảo nhất khi thưởng thức cùng lát bánh Tiramisu Ý...</p>
+            <a href="javascript:void(0)" class="btn-readmore" onclick="openBlogModal(2)">Đọc thêm →</a>
+          </div>
+        </article>
+
+        <!-- Bài 3 -->
+        <article class="article-card">
+          <div class="article-img">
+            <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=600&q=80" alt="Set quà tặng Macaron">
+          </div>
+          <div class="article-body">
+            <span class="article-tag">QUÀ TẶNG DOANH NGHIỆP</span>
+            <h3>Hộp Quà Bánh Macaron & Bánh Quy: Giải Pháp Tri Ân Đối Tác</h3>
+            <p class="article-meta">Viết bởi Sweet Bakery Team • 15/08/2026</p>
+            <p class="article-excerpt">Dịch vụ cá nhân hóa in logo lên bao bì, chiết khấu lên đến 25% cho các đơn hàng quà tặng đối tác và tiệc kỷ niệm công ty...</p>
+            <a href="javascript:void(0)" class="btn-readmore" onclick="openBlogModal(3)">Đọc thêm →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL XEM CHI TIẾT BÀI VIẾT BLOG -->
+  <div id="blog-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 650px;">
+      <button class="modal-close" onclick="closeBlogModal()">&times;</button>
+      <div id="blog-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Giỏ hàng trượt -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Giỏ Hàng Của Bạn</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Nhập mã (SWEET20, BANHMOI)...">
+        <button type="button" class="btn-apply-coupon" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+      <div class="bill-summary">
+        <div class="summary-row"><span>Tạm tính:</span> <span id="cart-subtotal">0đ</span></div>
+        <div class="summary-row discount-row"><span>Giảm giá:</span> <span id="cart-discount">-0đ</span></div>
+        <div class="summary-row final-row"><span>Tổng cộng:</span> <strong id="cart-total">0đ</strong></div>
+      </div>
+      <form id="order-form" onsubmit="handleCheckout(event)">
+        <input type="text" id="cust-name" placeholder="Họ tên người nhận" required>
+        <input type="tel" id="cust-phone" placeholder="Số điện thoại" required>
+        <input type="text" id="cust-address" placeholder="Địa chỉ giao hàng" required>
+        <button type="submit" class="btn-submit-order">Xác Nhận Đặt Hàng</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Footer chi tiết -->
+  <footer class="footer-bakes-layout">
+    <div class="footer-container-split">
+      <div class="footer-info-cols">
+        <div class="f-col">
+          <div class="f-brand-logo">🍰</div>
+          <h4>ABOUT SWEET BAKERY</h4>
+          <p class="f-desc">Sweet Bakery is a French-style pastry shop with the philosophy: as natural as possible, as little sugar as possible, as little waste as possible.</p>
+        </div>
+        <div class="f-col">
+          <h4>CONTACTS</h4>
+          <p><strong>Hotline:</strong> +84901234567</p>
+          <p><strong>Email:</strong> team@sweetbakery.vn</p>
+        </div>
+        <div class="f-col">
+          <h4>TERMS & CONDITIONS</h4>
+          <ul class="f-links-list">
+            <li><a href="about.html">General Terms & Conditions</a></li>
+            <li><a href="delivery.html">Shipping Policy</a></li>
+            <li><a href="about.html">Data Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-club-box">
+        <h2>Join Sweet Bakery Club</h2>
+        <div class="club-links">
+          <p><a href="auth.html">Nhận ngay <strong>Voucher SWEET20 →</strong></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright-bar">
+      <span>VIETNAMESE (VI) | ENGLISH (EN)</span>
+      <p>© SWEET BAKERY SAIGON 2026. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const BLOG_POSTS = {
+      1: {
+        title: "Nghệ Thuật Chọn Bánh Sinh Nhật Tinh Tế Theo Từng Độ Tuổi",
+        author: "Chef Khang Nguyễn",
+        date: "20/08/2026",
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+        content: "Chọn bánh sinh nhật không đơn thuần là một món tráng miệng mà còn thể hiện sự thấu hiểu và quan tâm sâu sắc. Đối với trẻ nhỏ, bánh kem mousse dâu tây hoặc cốt bánh vani mềm mịn là lựa chọn tuyệt vời. Đối với người lớn tuổi, những chiếc bánh ít đường như Basque Burnt Cheesecake hoặc Mousse Trà Xanh thanh mát sẽ cân bằng trọn vẹn vị giác mà không gây cảm giác ngấy."
+      },
+      2: {
+        title: "Phối Cà Phê Cùng Bánh Ngọt: Trải Nghiệm Chuẩn Vị Buổi Sáng",
+        author: "Barista Thu Uyên",
+        date: "18/08/2026",
+        img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80",
+        content: "Nguyên tắc cốt lõi của pairing trong ẩm thực là sự tương phản và hòa quyện. Khi bạn thưởng thức một chiếc bánh Croissant ngàn lớp giòn béo bơ Pháp, một ngụm Latte nóng bọt mịn sẽ tôn lên hương thơm béo ngậy. Ngược lại, vị đắng mộc của cà phê Espresso sẽ cắt đứt vị ngọt gắt của chocolate ganache, tạo nên dư vị hài hòa khó quên."
+      },
+      3: {
+        title: "Hộp Quà Bánh Macaron & Bánh Quy: Giải Pháp Tri Ân Đối Tác",
+        author: "Sweet Bakery Team",
+        date: "15/08/2026",
+        img: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=80",
+        content: "Hộp quà bánh thủ công ngày càng được nhiều doanh nghiệp ưa chuộng nhờ sự sang trọng và tính thẩm mỹ cao. Tại Sweet Bakery, mỗi set quà Macaron đều được đóng gói trong hộp giấy cứng ép kim cao cấp, tặng kèm thiệp viết tay cá nhân hóa giúp gửi gắm thông điệp gắn kết bền vững tới đối tác."
+      }
+    };
+
+    function openBlogModal(id) {
+      const post = BLOG_POSTS[id];
+      if (!post) return;
+      const modal = document.getElementById("blog-modal");
+      const body = document.getElementById("blog-modal-body");
+      if (!modal || !body) return;
+
+      body.innerHTML = `
+        <img src="${post.img}" alt="${post.title}" style="width:100%; height:260px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+        <span style="color:var(--accent-color); font-size:0.85rem; font-weight:700;">${post.author} • ${post.date}</span>
+        <h2 style="font-size:1.4rem; color:var(--text-main); margin:8px 0 14px; line-height:1.3;">${post.title}</h2>
+        <p style="color:var(--text-sub); line-height:1.65; font-size:0.95rem;">${post.content}</p>
+        <button class="btn-primary" style="margin-top:20px; width:100%;" onclick="closeBlogModal()">Đóng Bài Viết</button>
+      `;
+      modal.classList.add("active");
+    }
+
+    function closeBlogModal() {
+      document.getElementById("blog-modal")?.classList.remove("active");
+    }
+  </script>
+</body>
+</html>
